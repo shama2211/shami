@@ -1,486 +1,194 @@
 
-// ===============================
-// SHOPIX — ТОВАРЫ
-// ===============================
-
-const products = [
+const shoes = [
     {
         id: 1,
-        name: "Nova Phone Pro",
-        category: "phones",
-        description: "Мощный смартфон нового поколения",
-        price: 8990,
-        image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"
+        name: "Nike Air Max",
+        category: "Кроссовки",
+        price: 850,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
     },
     {
         id: 2,
-        name: "AirSound Max",
-        category: "audio",
-        description: "Премиальные беспроводные наушники",
-        price: 2490,
-        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
+        name: "Adidas Sneakers",
+        category: "Кроссовки",
+        price: 750,
+        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600"
     },
     {
         id: 3,
-        name: "Watch Ultra",
-        category: "accessories",
-        description: "Умные часы для каждого дня",
-        price: 3290,
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
+        name: "Классические туфли",
+        category: "Туфли",
+        price: 950,
+        image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600"
     },
     {
         id: 4,
-        name: "Studio Buds",
-        category: "audio",
-        description: "Компактные беспроводные наушники",
-        price: 1190,
-        image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600"
+        name: "Кожаные ботинки",
+        category: "Ботинки",
+        price: 1100,
+        image: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=600"
     },
     {
         id: 5,
-        name: "Nova Phone Air",
-        category: "phones",
-        description: "Стильный и тонкий смартфон",
-        price: 6490,
-        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"
+        name: "Зимние сапоги",
+        category: "Сапоги",
+        price: 1200,
+        image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600"
     },
     {
         id: 6,
-        name: "Power Bank 20K",
-        category: "accessories",
-        description: "Портативная зарядка большой ёмкости",
-        price: 590,
-        image: "https://images.unsplash.com/photo-1609592806596-b43bada2f4c7?w=600"
+        name: "Летние сандалии",
+        category: "Сандалии",
+        price: 400,
+        image: "https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600"
     },
     {
         id: 7,
-        name: "Sound Mini",
-        category: "audio",
-        description: "Портативная Bluetooth колонка",
-        price: 890,
-        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600"
+        name: "Спортивные кроссовки",
+        category: "Кроссовки",
+        price: 900,
+        image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600"
     },
     {
         id: 8,
-        name: "Smart Lens",
-        category: "accessories",
-        description: "Современный стильный аксессуар",
-        price: 1590,
-        image: "https://images.unsplash.com/photo-1508296695146-257a814070b4?w=600"
+        name: "Мужские туфли",
+        category: "Туфли",
+        price: 1000,
+        image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600"
+    },
+    {
+        id: 9,
+        name: "Женские сапоги",
+        category: "Сапоги",
+        price: 1300,
+        image: "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600"
     }
 ];
 
-
-// ===============================
-// ПЕРЕМЕННЫЕ
-// ===============================
-
-let cart = JSON.parse(
-    localStorage.getItem("shopixCart") || "[]"
-);
-
-let currentCategory = "all";
-
-let searchText = "";
+let cart = [];
+let currentCategory = "Все";
 
 const productsContainer = document.getElementById("products");
-const cartContainer = document.getElementById("cartItems");
-const cartElement = document.getElementById("cart");
-const overlay = document.getElementById("overlay");
+const searchInput = document.getElementById("search");
 
+function showProducts() {
+    const searchText = searchInput.value.toLowerCase();
 
-// ===============================
-// ФОРМАТ ЦЕНЫ
-// ===============================
+    const filtered = shoes.filter(shoe => {
+        const matchesCategory =
+            currentCategory === "Все" ||
+            shoe.category === currentCategory;
 
-function formatPrice(price) {
-    return new Intl.NumberFormat("ru-RU").format(price)
-        + " сомони";
-}
+        const matchesSearch =
+            shoe.name.toLowerCase().includes(searchText) ||
+            shoe.category.toLowerCase().includes(searchText);
 
-
-// ===============================
-// ПОКАЗ ТОВАРОВ
-// ===============================
-
-function renderProducts() {
-
-    let filteredProducts = products.filter(product => {
-
-        const categoryMatch =
-            currentCategory === "all" ||
-            product.category === currentCategory;
-
-        const searchMatch =
-            product.name.toLowerCase().includes(searchText) ||
-            product.description.toLowerCase().includes(searchText);
-
-        return categoryMatch && searchMatch;
-
+        return matchesCategory && matchesSearch;
     });
 
-    if (filteredProducts.length === 0) {
-        productsContainer.innerHTML =
-            "<p>Товары не найдены.</p>";
+    productsContainer.innerHTML = "";
+
+    if (filtered.length === 0) {
+        productsContainer.innerHTML = "<p>Обувь не найдена.</p>";
         return;
     }
 
-    productsContainer.innerHTML = filteredProducts.map(product => {
-
-        return `
+    filtered.forEach(shoe => {
+        productsContainer.innerHTML += `
             <div class="product">
-
-                <img
-                    src="${product.image}"
-                    alt="${product.name}"
-                    loading="lazy"
-                >
-
+                <img src="${shoe.image}" alt="${shoe.name}">
                 <div class="product-info">
-
-                    <small>SHOPIX COLLECTION</small>
-
-                    <h3>${product.name}</h3>
-
-                    <p>${product.description}</p>
-
-                    <div class="product-bottom">
-
-                        <span class="price">
-                            ${formatPrice(product.price)}
-                        </span>
-
-                        <button
-                            class="add-button"
-                            onclick="addToCart(${product.id})"
-                            aria-label="Добавить в корзину"
-                        >
-                            +
-                        </button>
-
-                    </div>
-
+                    <p class="category-name">${shoe.category}</p>
+                    <h3>${shoe.name}</h3>
+                    <p class="price">${shoe.price} сомони</p>
+                    <button class="add-btn"
+                        onclick="addToCart(${shoe.id})">
+                        Добавить в корзину
+                    </button>
                 </div>
-
             </div>
         `;
-
-    }).join("");
-
+    });
 }
 
+function filterProducts(category) {
+    currentCategory = category;
 
-// ===============================
-// ДОБАВЛЕНИЕ В КОРЗИНУ
-// ===============================
+    document.querySelectorAll(".categories button").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.textContent.trim() === category
+        );
+    });
+
+    showProducts();
+}
 
 function addToCart(id) {
+    const shoe = shoes.find(item => item.id === id);
+    const existing = cart.find(item => item.id === id);
 
-    const existingProduct = cart.find(
-        item => item.id === id
-    );
-
-    if (existingProduct) {
-
-        existingProduct.quantity++;
-
+    if (existing) {
+        existing.quantity++;
     } else {
-
-        cart.push({
-            id: id,
-            quantity: 1
-        });
-
+        cart.push({ ...shoe, quantity: 1 });
     }
 
-    saveCart();
-    renderCart();
-
-    showMessage("Товар добавлен в корзину!");
+    updateCart();
 }
 
+function updateCart() {
+    const cartItems = document.getElementById("cartItems");
 
-// ===============================
-// СОХРАНЕНИЕ КОРЗИНЫ
-// ===============================
+    document.getElementById("cartCount").textContent =
+        cart.reduce((sum, item) => sum + item.quantity, 0);
 
-function saveCart() {
-
-    localStorage.setItem(
-        "shopixCart",
-        JSON.stringify(cart)
-    );
-
-}
-
-
-// ===============================
-// ПОКАЗ КОРЗИНЫ
-// ===============================
-
-function renderCart() {
-
-    let total = 0;
-    let count = 0;
-
-    if (cart.length === 0) {
-
-        cartContainer.innerHTML = `
-            <div style="text-align:center;padding:35px 5px;color:#888">
-                <h3>Корзина пуста</h3>
-                <p style="margin-top:10px;font-size:12px">
-                    Добавьте понравившиеся товары.
-                </p>
+    cartItems.innerHTML = cart.length
+        ? cart.map(item => `
+            <div class="cart-item">
+                <span>${item.name} × ${item.quantity}</span>
+                <span>${item.price * item.quantity} сом.</span>
+                <button class="remove-btn"
+                    onclick="removeFromCart(${item.id})">
+                    ✕
+                </button>
             </div>
-        `;
+        `).join("")
+        : "<p>Корзина пустая.</p>";
 
-    } else {
-
-        cartContainer.innerHTML = cart.map(item => {
-
-            const product = products.find(
-                p => p.id === item.id
-            );
-
-            if (!product) return "";
-
-            const itemTotal = product.price * item.quantity;
-
-            total += itemTotal;
-            count += item.quantity;
-
-            return `
-
-                <div class="cart-item">
-
-                    <img src="${product.image}" alt="${product.name}">
-
-                    <div class="cart-item-info">
-
-                        <h4>${product.name}</h4>
-
-                        <p>${formatPrice(itemTotal)}</p>
-
-                        <div class="quantity">
-
-                            <button onclick="changeQuantity(${product.id}, -1)">
-                                −
-                            </button>
-
-                            <span>${item.quantity}</span>
-
-                            <button onclick="changeQuantity(${product.id}, 1)">
-                                +
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                    <button
-                        class="remove"
-                        onclick="removeFromCart(${product.id})"
-                    >
-                        ×
-                    </button>
-
-                </div>
-
-            `;
-
-        }).join("");
-
-    }
-
-    document.getElementById("cartCount").textContent = count;
-
-    document.getElementById("total").textContent =
-        formatPrice(total);
-
-}
-
-
-// ===============================
-// ИЗМЕНЕНИЕ КОЛИЧЕСТВА
-// ===============================
-
-function changeQuantity(id, amount) {
-
-    const item = cart.find(
-        product => product.id === id
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
     );
 
-    if (!item) return;
-
-    item.quantity += amount;
-
-    if (item.quantity <= 0) {
-
-        cart = cart.filter(
-            product => product.id !== id
-        );
-
-    }
-
-    saveCart();
-    renderCart();
-
+    document.getElementById("total").textContent = total;
 }
-
-
-// ===============================
-// УДАЛЕНИЕ ТОВАРА
-// ===============================
 
 function removeFromCart(id) {
-
-    cart = cart.filter(
-        product => product.id !== id
-    );
-
-    saveCart();
-    renderCart();
-
+    cart = cart.filter(item => item.id !== id);
+    updateCart();
 }
 
-
-// ===============================
-// ОТКРЫТИЕ КОРЗИНЫ
-// ===============================
-
-document.getElementById("openCart").onclick = function() {
-
-    cartElement.classList.add("open");
-    overlay.classList.add("show");
-
-};
-
-
-// ===============================
-// ЗАКРЫТИЕ КОРЗИНЫ
-// ===============================
+function openCart() {
+    document.getElementById("cart").classList.add("open");
+    document.getElementById("overlay").classList.add("show");
+}
 
 function closeCart() {
-
-    cartElement.classList.remove("open");
-    overlay.classList.remove("show");
-
+    document.getElementById("cart").classList.remove("open");
+    document.getElementById("overlay").classList.remove("show");
 }
 
-document.getElementById("closeCart").onclick = closeCart;
-
-overlay.onclick = closeCart;
-
-
-// ===============================
-// ФИЛЬТРЫ КАТЕГОРИЙ
-// ===============================
-
-document.querySelectorAll(".filter").forEach(button => {
-
-    button.addEventListener("click", function() {
-
-        document.querySelectorAll(".filter").forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        this.classList.add("active");
-
-        currentCategory = this.dataset.category;
-
-        renderProducts();
-
-    });
-
-});
-
-
-// ===============================
-// ПОИСК
-// ===============================
-
-document.getElementById("searchInput").addEventListener(
-    "input",
-    function() {
-
-        searchText = this.value.toLowerCase().trim();
-
-        renderProducts();
-
-    }
-);
-
-
-// ===============================
-// ОФОРМЛЕНИЕ ЗАКАЗА
-// ===============================
-
-document.getElementById("checkout").onclick = function() {
-
+function checkout() {
     if (cart.length === 0) {
-
-        showMessage("Сначала добавьте товары!");
-
+        alert("Сначала добавь обувь в корзину!");
         return;
-
     }
 
-    showMessage(
-        "Демо-магазин: подключите оформление заказа."
-    );
-
-};
-
-
-// ===============================
-// УВЕДОМЛЕНИЯ
-// ===============================
-
-function showMessage(message) {
-
-    let notification = document.getElementById("notification");
-
-    if (!notification) {
-
-        notification = document.createElement("div");
-
-        notification.id = "notification";
-
-        notification.style.cssText = `
-            position:fixed;
-            bottom:25px;
-            left:50%;
-            transform:translateX(-50%);
-            background:#171717;
-            color:white;
-            padding:15px 25px;
-            border-radius:30px;
-            font-size:12px;
-            z-index:100;
-            box-shadow:0 10px 30px #0002;
-            text-align:center;
-            max-width:90%;
-        `;
-
-        document.body.appendChild(notification);
-
-    }
-
-    notification.textContent = message;
-    notification.style.display = "block";
-
-    clearTimeout(window.notificationTimer);
-
-    window.notificationTimer = setTimeout(() => {
-        notification.style.display = "none";
-    }, 2500);
-
+    alert("Спасибо! Это учебный проект. Реальная оплата не подключена.");
 }
 
+searchInput.addEventListener("input", showProducts);
 
-// ===============================
-// ЗАПУСК МАГАЗИНА
-// ===============================
-
-renderProducts();
-renderCart();
+showProducts();
+updateCart();

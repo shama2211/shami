@@ -4,98 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHOPIX — Магазин электроники</title>
+    <title>SHOES STORE — Магазин обуви</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
 
-    <div class="announcement">
-        SHOPIX — технологии нового поколения
+<header>
+    <div class="logo">SHOES<span>STORE</span></div>
+
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О магазине</a>
+    </nav>
+
+    <button class="cart-btn" onclick="openCart()">
+        🛒 Корзина <span id="cartCount">0</span>
+    </button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="small-title">НОВАЯ КОЛЛЕКЦИЯ 2026</p>
+        <h1>НАЙДИ СВОЮ<br>ИДЕАЛЬНУЮ ОБУВЬ</h1>
+        <p>Стиль, комфорт и качество на каждый день.</p>
+        <a href="#catalog" class="hero-btn">Смотреть каталог</a>
+    </div>
+</section>
+
+<section class="catalog" id="catalog">
+
+    <h2>НАШ КАТАЛОГ</h2>
+    <p class="description">Выбери обувь по своему вкусу</p>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="🔍 Поиск обуви..."
+    >
+
+    <div class="categories">
+        <button class="active" onclick="filterProducts('Все')">Все</button>
+        <button onclick="filterProducts('Кроссовки')">Кроссовки</button>
+        <button onclick="filterProducts('Туфли')">Туфли</button>
+        <button onclick="filterProducts('Ботинки')">Ботинки</button>
+        <button onclick="filterProducts('Сапоги')">Сапоги</button>
+        <button onclick="filterProducts('Сандалии')">Сандалии</button>
     </div>
 
-    <header class="header">
-        <a href="#" class="logo">SHOP<span>IX</span></a>
+    <div class="products" id="products"></div>
 
-        <nav>
-            <a href="#home">Главная</a>
-            <a href="#catalog">Каталог</a>
-            <a href="#about">О нас</a>
-        </nav>
+</section>
 
-        <div class="header-actions">
-            <input type="search" id="searchInput" placeholder="Поиск...">
-            <button id="openCart" class="cart-button">
-                🛒 <span id="cartCount">0</span>
-            </button>
-        </div>
-    </header>
+<section class="about" id="about">
+    <h2>О НАШЕМ МАГАЗИНЕ</h2>
+    <p>
+        SHOES STORE — демонстрационный интернет-магазин обуви.
+        Здесь можно посмотреть каталог, найти нужную модель
+        и добавить товар в корзину.
+    </p>
+</section>
 
-    <main>
-        <section class="hero" id="home">
-            <div class="hero-text">
-                <p class="subtitle">НОВОЕ ПОКОЛЕНИЕ ТЕХНОЛОГИЙ</p>
-                <h1>Будущее<br><span>уже здесь.</span></h1>
-                <p>
-                    Открой мир современных гаджетов.
-                    Лучшие технологии для твоей жизни.
-                </p>
-                <a href="#catalog" class="main-button">
-                    Смотреть товары →
-                </a>
-            </div>
+<footer>
+    <h2>SHOES STORE</h2>
+    <p>© 2026 SHOES STORE. Учебный проект.</p>
+    <p>HTML • CSS • JavaScript</p>
+</footer>
 
-            <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1000&q=85"
-                     alt="Смартфон">
-            </div>
-        </section>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
 
-        <section class="catalog" id="catalog">
-            <div class="section-title">
-                <p class="subtitle">SHOPIX COLLECTION</p>
-                <h2>Наши <span>товары.</span></h2>
-            </div>
+<div class="cart" id="cart">
+    <button class="close" onclick="closeCart()">✕</button>
+    <h2>МОЯ КОРЗИНА</h2>
 
-            <div class="filters">
-                <button class="filter active" data-category="all">Все</button>
-                <button class="filter" data-category="phones">Смартфоны</button>
-                <button class="filter" data-category="audio">Наушники</button>
-                <button class="filter" data-category="accessories">Аксессуары</button>
-            </div>
+    <div id="cartItems"></div>
 
-            <div class="products" id="products"></div>
-        </section>
+    <h3>Итого: <span id="total">0</span> сомони</h3>
 
-        <section class="about" id="about">
-            <h2>Технологии для <span>жизни.</span></h2>
-            <p>
-                SHOPIX — место, где встречаются стиль,
-                качество и современные технологии.
-            </p>
-        </section>
-    </main>
-
-    <footer>
-        <a href="#" class="logo">SHOP<span>IX</span></a>
-        <p>© 2026 SHOPIX. Все права защищены.</p>
-    </footer>
-
-    <div class="overlay" id="overlay"></div>
-
-    <aside class="cart" id="cart">
-        <div class="cart-header">
-            <h2>Моя корзина</h2>
-            <button id="closeCart">✕</button>
-        </div>
-
-        <div id="cartItems"></div>
-
-        <div class="cart-bottom">
-            <h3>Итого: <span id="total">0 сомони</span></h3>
-            <button id="checkout">Оформить заказ</button>
-        </div>
-    </aside>
+    <button class="checkout" onclick="checkout()">
+        Оформить заказ
+    </button>
+</div>
 
 </body>
 </html>
